@@ -18,7 +18,7 @@ class OptimizeProject extends Command
      *
      * @var string
      */
-    protected $description = 'Clear and optimize common Laravel caches.';
+    protected $description = 'Clear and optimize common Laravel caches including Filament.';
 
     /**
      * Execute the console command.
@@ -29,9 +29,13 @@ class OptimizeProject extends Command
 
         $commands = [
             'view:clear',
+            'view:cache',
             'route:clear',
+            'route:cache',
             'config:clear',
+            'config:cache',
             'cache:clear',
+            'event:cache',
         ];
 
         foreach ($commands as $command) {
