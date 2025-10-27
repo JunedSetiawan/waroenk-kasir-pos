@@ -43,7 +43,7 @@ Route::prefix('dashboard')->middleware('auth')->group(function () {
     // Transaction Log
     Route::middleware(['can:transactions index'])->prefix('transactions')->name('transactions.')->group(function () {
         Route::get('/', [TransactionLogController::class, 'index'])->name('index');
-        
+
         Route::middleware(['can:reports export'])->group(function () {
             Route::get('/export', [TransactionLogController::class, 'export'])->name('export');
         });

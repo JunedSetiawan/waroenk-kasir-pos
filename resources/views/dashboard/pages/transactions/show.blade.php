@@ -79,7 +79,7 @@
                                 @forelse ($transaction->transactionItems as $item)
                                     <tr>
                                         <td class="px-4 py-3 text-sm text-gray-900 dark:text-white">
-                                            {{ $item->product_name ?? $item->product->name ?? 'Produk Dihapus' }}</td>
+                                            {{ $item->product_name ?? ($item->product->name ?? 'Produk Dihapus') }}</td>
                                         <td class="px-4 py-3 text-sm text-gray-900 dark:text-white text-right">
                                             {{ formatRupiah($item->product_price) }}</td>
                                         <td class="px-4 py-3 text-sm text-gray-900 dark:text-white text-center">

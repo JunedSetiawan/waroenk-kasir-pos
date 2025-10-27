@@ -75,8 +75,8 @@ class TransactionLogController extends Controller
                 })
                 ->orderColumn('cashier', function ($query, $order) {
                     $query->leftJoin('users', 'transactions.user_id', '=', 'users.id')
-                          ->orderBy('users.name', $order)
-                          ->select('transactions.*');
+                        ->orderBy('users.name', $order)
+                        ->select('transactions.*');
                 })
                 ->rawColumns(['checkbox', 'invoice_number', 'payment_method', 'total', 'actions'])
                 ->make(true);
@@ -134,9 +134,9 @@ class TransactionLogController extends Controller
 
         $callback = function () use ($transactions) {
             $file = fopen('php://output', 'w');
-            
+
             // BOM for UTF-8 Excel compatibility
-            fprintf($file, chr(0xEF).chr(0xBB).chr(0xBF));
+            fprintf($file, chr(0xEF) . chr(0xBB) . chr(0xBF));
 
             // Header
             fputcsv($file, [
