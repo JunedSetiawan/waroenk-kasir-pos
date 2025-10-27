@@ -69,4 +69,9 @@ class User extends Authenticatable
     {
         return 'uuid';
     }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
 }

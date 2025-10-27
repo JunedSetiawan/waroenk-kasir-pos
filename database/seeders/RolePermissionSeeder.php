@@ -7,6 +7,7 @@ use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 class RolePermissionSeeder extends Seeder
 {
@@ -18,53 +19,55 @@ class RolePermissionSeeder extends Seeder
         // Reset cache
         app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
 
-        // create roles
-        $RoleSuperAdmin = Role::firstOrCreate(['name' => 'Super Admin', 'guard_name' => 'web']);
-        $RoleAdmin      = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
-        $RoleUser       = Role::firstOrCreate(['name' => 'user', 'guard_name' => 'web']);
+        // Create Roles
+        $roleSuperAdmin = Role::firstOrCreate(['name' => 'Super Admin', 'guard_name' => 'web']);
+        $roleAdmin = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'web']);
+        $roleKasir = Role::firstOrCreate(['name' => 'kasir', 'guard_name' => 'web']);
 
-        // get permissions 
+        // Create Permissions
         $entities = [
-            'profiles'    => 'web',
-            'users'       => 'web',
-            'roles'       => 'web',
+            'categories' => 'web',
+            'products' => 'web',
+            'transactions' => 'web',
+            'users' => 'web',
+            'roles' => 'web',
             'permissions' => 'web',
-            'settings'    => 'web'
+            'reports' => 'web',
         ];
-        $actions = ['index', 'create', 'edit', 'delete'];
+        $actions = ['index', 'create', 'edit', 'delete', 'void'];
+
         foreach ($entities as $entity => $guard) {
             foreach ($actions as $action) {
                 Permission::firstOrCreate([
-                    'name'       => "{$entity} {$action}",
+                    'name' => "{$entity} {$action}",
                     'guard_name' => $guard
                 ]);
             }
         }
 
-        $permissions     = Permission::all();
-        $userPermissions = [
-            'profiles index',
-            'profiles create',
-            'profiles edit',
-            'profiles delete',
+        // Additional specific permissions
+        Permission::firstOrCreate(['name' => 'cashier access', 'guard_name' => 'web']);
+        Permission::firstOrCreate(['name' => 'reports view', 'guard_name' => 'web']);
+        Permission::firstOrCreate(['name' => 'reports export', 'guard_name' => 'web']);
+
+        $allPermissions = Permission::all();
+
+        // Admin Permissions (full access kecuali void transaction)
+        $adminPermissions = $allPermissions->filter(function ($permission) {
+            return !str_contains($permission->name, 'void');
+        });
+
+        // Kasir Permissions (akses kasir dan view transactions)
+        $kasirPermissions = [
+            'cashier access',
+            'transactions index',
+            'reports view',
+            'products index',
         ];
 
-        // set permissions for role 
-        $RoleSuperAdmin->syncPermissions($permissions);
-        $RoleAdmin->syncPermissions($permissions);
-        $RoleUser->syncPermissions($userPermissions);
-
-        // set role for users
-        $roles = [
-            'superadmin' => 'Super Admin',
-            'admin'      => 'admin',
-            'user'       => 'user',
-        ];
-        foreach ($roles as $username => $role) {
-            $user = User::where('username', $username)->first();
-            if ($user) {
-                $user->assignRole($role);
-            }
-        }
+        // Assign Permissions to Roles
+        $roleSuperAdmin->syncPermissions($allPermissions);
+        $roleAdmin->syncPermissions($adminPermissions);
+        $roleKasir->syncPermissions($kasirPermissions);
     }
 }

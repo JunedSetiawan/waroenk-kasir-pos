@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('password');
             $table->uuid('uuid')->unique();
             $table->string('username')->unique();
+            $table->enum('role', ['admin', 'kasir'])->default('kasir');
             $table->string('avatar_url')->nullable();
             $table->rememberToken();
             $table->timestamps();

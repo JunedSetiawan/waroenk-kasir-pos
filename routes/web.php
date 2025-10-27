@@ -2,12 +2,16 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PermissionController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\StorageController;
+use App\Http\Controllers\TransactionLogController;
 
 Route::get('/', function () {
     // return view('welcome');
@@ -35,4 +39,35 @@ Route::prefix('dashboard')->middleware('auth')->group(function () {
 
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
     Route::put('/settings/update-all', [SettingController::class, 'update_all'])->name('settings.update_all');
+
+    // Transaction Log
+    Route::middleware(['can:transactions index'])->prefix('transactions')->name('transactions.')->group(function () {
+        Route::get('/', [TransactionLogController::class, 'index'])->name('index');
+        
+        Route::middleware(['can:reports export'])->group(function () {
+            Route::get('/export', [TransactionLogController::class, 'export'])->name('export');
+        });
+
+        Route::middleware(['can:reports view'])->group(function () {
+            Route::get('/report/daily', [TransactionLogController::class, 'dailyReport'])->name('daily-report');
+        });
+
+        Route::middleware(['can:transactions void'])->group(function () {
+            Route::post('/{transaction}/void', [TransactionLogController::class, 'void'])->name('void');
+        });
+
+        Route::get('/{transaction}', [TransactionLogController::class, 'show'])->name('show');
+    });
+
+    // Category Management
+    Route::resource('categories', CategoryController::class);
+
+    // Product Management
+    Route::resource('products', ProductController::class);
+
+
+
+    Route::get('/storage/{file}', [StorageController::class, 'StorageImageServe'])
+        ->name('storage.file')
+        ->where('file', '.*');
 });
