@@ -1,6 +1,6 @@
-Instalasi Dan Setup Project
+## Instalasi Dan Setup Project
 
-git clone https://github.com/JunedSetiawan/waroenk-kasir.git
+git clone https://github.com/JunedSetiawan/waroenk-kasir.git<br>
 cd waroenk-kasir
 
 open terminal
@@ -17,7 +17,7 @@ tunggu beberapa saat
 
 buka di browser url yang muncul pada command "composer run dev" yang port "..:8000"
 
-admin@warung.com (role admin)
-kasir1@warung.com (role kasir)
-kasir2@warung.com (role kasir)
+admin@warung.com (role admin) <br>
+kasir1@warung.com (role kasir)<br>
+kasir2@warung.com (role kasir)<br>
 password semua user adalah "password"
