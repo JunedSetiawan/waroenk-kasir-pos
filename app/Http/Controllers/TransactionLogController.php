@@ -9,6 +9,12 @@ use Yajra\DataTables\Facades\DataTables;
 
 class TransactionLogController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('can:transactions index')->only('index', 'show', 'export');
+        $this->middleware('can:transactions void')->only('void');
+    }
+
     public function index(Request $request)
     {
         if ($request->ajax()) {

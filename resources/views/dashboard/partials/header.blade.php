@@ -39,10 +39,7 @@
                     <img class="hidden dark:block h-8" src="{{ Storage::url($settingItems['logo']->value) }}"
                         alt="Logo" />
                 @else
-                    <img class="dark:hidden h-8" src="{{ asset('/') }}assets/tailadmin/images/logo/logo.svg"
-                        alt="Logo" />
-                    <img class="hidden dark:block h-8"
-                        src="{{ asset('/') }}assets/tailadmin/images/logo/logo-dark.svg" alt="Logo" />
+                    <span class="text-lg font-semibold text-gray-800 dark:text-white">Waroenk</span>
                 @endif
             </a>
 

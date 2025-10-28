@@ -25,7 +25,7 @@ class SettingSeeder extends Seeder
                 'name'       => 'Site Name',
                 'key'        => 'site_name',
                 'type'       => 'text',
-                'value'      => 'SITE NAME',
+                'value'      => 'Kasir Waroenk',
             ],
             [
                 'setting_id' => $settings['siteConfig']->id,

@@ -2,8 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CashierController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\UserController;
@@ -13,10 +15,8 @@ use App\Http\Controllers\SettingController;
 use App\Http\Controllers\StorageController;
 use App\Http\Controllers\TransactionLogController;
 
-Route::get('/', function () {
-    // return view('welcome');
-    return redirect()->route('login');
-});
+Route::get('/', [CashierController::class, 'index'])->name('home');
+Route::post('/cashier/process', [CashierController::class, 'processTransaction'])->name('cashier.process');
 
 Route::middleware(['guest'])->group(function () {
     Route::get('/login', [AuthController::class, 'login'])->name('login');
