@@ -23,12 +23,16 @@
 
                     <!-- Mobile Menu Button (Only for authenticated users) -->
                     @auth
-                        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700">
+                        <button id="mobile-menu-btn"
+                            class="md:hidden p-2 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700">
                             <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 6h16M4 12h16M4 18h16"></path>
                             </svg>
-                            <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                                </path>
                             </svg>
                         </button>
                     @endauth
@@ -53,7 +57,9 @@
                                 class="inline-flex items-center gap-2 px-3 lg:px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg text-sm font-medium transition">
                                 <span class="hidden lg:inline">Logout</span>
                                 <svg class="lg:hidden w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                                    </path>
                                 </svg>
                             </a>
                         @else
@@ -70,9 +76,11 @@
 
                     <!-- Mobile Navigation (Hidden by default) -->
                     @auth
-                        <div id="mobile-menu" class="hidden md:hidden absolute top-16 left-0 right-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-lg">
+                        <div id="mobile-menu"
+                            class="hidden md:hidden absolute top-16 left-0 right-0 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 shadow-lg">
                             <div class="px-4 py-3 space-y-3">
-                                <div class="text-sm font-medium text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700 pb-2">
+                                <div
+                                    class="text-sm font-medium text-gray-600 dark:text-gray-300 border-b border-gray-200 dark:border-gray-700 pb-2">
                                     {{ auth()->user()->name }}
                                 </div>
                                 <a href="{{ route('dashboard') }}"
@@ -87,8 +95,11 @@
                                 </a>
                                 <a href="{{ route('logout') }}"
                                     class="flex items-center gap-3 px-3 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg text-sm font-medium transition">
-                                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                                    <svg width="18" height="18" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1">
+                                        </path>
                                     </svg>
                                     Logout
                                 </a>
@@ -107,7 +118,8 @@
                     <div
                         class="mb-6 p-4 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800">
                         <div class="flex items-center gap-2">
-                            <svg class="fill-green-600 dark:fill-green-400" width="20" height="20" viewBox="0 0 24 24">
+                            <svg class="fill-green-600 dark:fill-green-400" width="20" height="20"
+                                viewBox="0 0 24 24">
                                 <path
                                     d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z" />
                             </svg>
@@ -139,7 +151,8 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <!-- Menu/Product List -->
                     <div class="md:col-span-2">
-                        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+                        <div
+                            class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
                             <div class="p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700">
                                 <h2 class="text-xl font-bold text-gray-900 dark:text-white">Menu</h2>
                                 <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Pilih produk untuk ditambahkan ke
@@ -148,7 +161,8 @@
 
                             <div class="p-4 sm:p-6">
                                 <!-- Category Tabs -->
-                                <div class="flex gap-2 overflow-x-auto pb-3 mb-4 border-b border-gray-200 dark:border-gray-700">
+                                <div
+                                    class="flex gap-2 overflow-x-auto pb-3 mb-4 border-b border-gray-200 dark:border-gray-700">
                                     <button onclick="filterCategory('all')" id="tab-all"
                                         class="category-tab active px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition bg-brand-600 text-white">
                                         Semua Menu
@@ -176,7 +190,8 @@
                                                 @else
                                                     <div
                                                         class="w-full h-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                                                        <svg class="fill-gray-400 dark:fill-gray-500" width="32" height="32" viewBox="0 0 24 24">
+                                                        <svg class="fill-gray-400 dark:fill-gray-500" width="32"
+                                                            height="32" viewBox="0 0 24 24">
                                                             <path
                                                                 d="M21 19V5C21 3.9 20.1 3 19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19ZM8.5 13.5L11 16.51L14.5 12L19 18H5L8.5 13.5Z" />
                                                         </svg>
@@ -204,13 +219,15 @@
                                             </div>
                                             <!-- Product Info -->
                                             <div class="p-2 sm:p-3">
-                                                <h3 class="font-semibold text-gray-900 dark:text-white text-xs sm:text-sm line-clamp-1">
+                                                <h3
+                                                    class="font-semibold text-gray-900 dark:text-white text-xs sm:text-sm line-clamp-1">
                                                     {{ $product->name }}
                                                 </h3>
                                                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
                                                     {{ $product->category->name ?? '-' }}
                                                 </p>
-                                                <p class="text-brand-600 dark:text-brand-400 font-bold mt-1 sm:mt-2 text-xs sm:text-sm">
+                                                <p
+                                                    class="text-brand-600 dark:text-brand-400 font-bold mt-1 sm:mt-2 text-xs sm:text-sm">
                                                     {{ formatRupiah($product->price, false) }}
                                                 </p>
                                             </div>
@@ -291,27 +308,31 @@
 
                 <!-- Floating Cart Button (Mobile Only - Hidden on tablet and larger) -->
                 <div class="md:hidden fixed bottom-6 right-4 z-40">
-                    <button id="floating-cart-btn" onclick="toggleMobileCart()" 
+                    <button id="floating-cart-btn" onclick="toggleMobileCart()"
                         class="relative bg-brand-600 hover:bg-brand-700 text-white rounded-full shadow-lg p-4 transition-all duration-300 transform hover:scale-110">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 11-4 0v-6m4 0V9a2 2 0 00-2-2H9a2 2 0 00-2 2v4.01">
                             </path>
                         </svg>
                         <!-- Cart Count Badge -->
-                        <span id="cart-count-badge" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold hidden">0</span>
+                        <span id="cart-count-badge"
+                            class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-bold hidden">0</span>
                     </button>
                 </div>
 
                 <!-- Mobile Cart Panel (Hidden by default, mobile only) -->
                 <div id="mobile-cart-panel" class="md:hidden fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
-                    <div class="absolute bottom-0 left-0 right-0 bg-white dark:bg-gray-800 rounded-t-xl shadow-xl max-h-[80vh] flex flex-col">
+                    <div
+                        class="absolute bottom-0 left-0 right-0 bg-white dark:bg-gray-800 rounded-t-xl shadow-xl max-h-[80vh] flex flex-col">
                         <!-- Header -->
                         <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
                             <h2 class="text-lg font-bold text-gray-900 dark:text-white">Pesanan</h2>
-                            <button onclick="toggleMobileCart()" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                            <button onclick="toggleMobileCart()"
+                                class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M6 18L18 6M6 6l12 12"></path>
                                 </svg>
                             </button>
                         </div>
@@ -344,9 +365,11 @@
                                 </div>
                                 <div class="flex justify-between text-sm">
                                     <span class="text-gray-600 dark:text-gray-400">Pajak</span>
-                                    <span id="mobile-tax-display" class="font-medium text-gray-900 dark:text-white">Rp 0</span>
+                                    <span id="mobile-tax-display" class="font-medium text-gray-900 dark:text-white">Rp
+                                        0</span>
                                 </div>
-                                <div class="flex justify-between text-base font-bold border-t border-gray-200 dark:border-gray-700 pt-2">
+                                <div
+                                    class="flex justify-between text-base font-bold border-t border-gray-200 dark:border-gray-700 pt-2">
                                     <span class="text-gray-900 dark:text-white">Total</span>
                                     <span id="mobile-total" class="text-brand-600 dark:text-brand-400">Rp 0</span>
                                 </div>
@@ -696,7 +719,7 @@
                 const cartItemsEl = document.getElementById('cart-items');
                 const emptyCartEl = document.getElementById('empty-cart');
                 const processBtn = document.getElementById('process-order-btn');
-                
+
                 // Mobile elements
                 const mobileCartItemsEl = document.getElementById('mobile-cart-items');
                 const mobileEmptyCartEl = document.getElementById('mobile-empty-cart');
@@ -711,14 +734,14 @@
                     cartItemsEl.classList.add('hidden');
                     emptyCartEl.classList.remove('hidden');
                     processBtn.disabled = true;
-                    
+
                     // Mobile cart
                     if (mobileCartItemsEl) {
                         mobileCartItemsEl.classList.add('hidden');
                         mobileEmptyCartEl.classList.remove('hidden');
                         mobileProcessBtn.disabled = true;
                     }
-                    
+
                     // Hide cart badge
                     if (cartCountBadge) {
                         cartCountBadge.classList.add('hidden');
@@ -728,14 +751,14 @@
                     cartItemsEl.classList.remove('hidden');
                     emptyCartEl.classList.add('hidden');
                     processBtn.disabled = false;
-                    
+
                     // Mobile cart
                     if (mobileCartItemsEl) {
                         mobileCartItemsEl.classList.remove('hidden');
                         mobileEmptyCartEl.classList.add('hidden');
                         mobileProcessBtn.disabled = false;
                     }
-                    
+
                     // Show cart badge with count
                     if (cartCountBadge) {
                         cartCountBadge.classList.remove('hidden');
@@ -764,7 +787,7 @@
                 `;
                     });
                     cartItemsEl.innerHTML = html;
-                    
+
                     // Update mobile cart items
                     if (mobileCartItemsEl) {
                         mobileCartItemsEl.innerHTML = html;
@@ -797,7 +820,7 @@
                 const mobileSubtotal = document.getElementById('mobile-subtotal');
                 const mobileTaxDisplay = document.getElementById('mobile-tax-display');
                 const mobileTotal = document.getElementById('mobile-total');
-                
+
                 if (mobileSubtotal) mobileSubtotal.textContent = formatRupiah(subtotal);
                 if (mobileTaxDisplay) mobileTaxDisplay.textContent = formatRupiah(tax);
                 if (mobileTotal) mobileTotal.textContent = formatRupiah(total);
@@ -963,7 +986,7 @@
                 const mobileMenu = document.getElementById('mobile-menu');
                 const hamburgerIcon = document.getElementById('hamburger-icon');
                 const closeIcon = document.getElementById('close-icon');
-                
+
                 if (mobileMenu.classList.contains('hidden')) {
                     mobileMenu.classList.remove('hidden');
                     hamburgerIcon.classList.add('hidden');
@@ -977,7 +1000,7 @@
 
             function toggleMobileCart() {
                 const mobileCartPanel = document.getElementById('mobile-cart-panel');
-                
+
                 if (mobileCartPanel.classList.contains('hidden')) {
                     mobileCartPanel.classList.remove('hidden');
                     document.body.style.overflow = 'hidden';
