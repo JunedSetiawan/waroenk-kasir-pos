@@ -6,13 +6,13 @@ Aplikasi Point of Sale (POS) modern berbasis web untuk mengelola transaksi penju
 
 ## 📋 Deskripsi Project
 
-**Kasir Waroenk** adalah sistem kasir digital yang dirancang untuk mempermudah pengelolaan transaksi penjualan harian. Aplikasi ini menyediakan antarmuka yang intuitif dan responsif, memungkinkan kasir untuk memproses transaksi dengan cepat dan efisien, serta mencetak nota pembayaran dalam format thermal printer 80mm.
+**Kasir Waroenk** adalah sistem kasir digital yang dirancang untuk mempermudah pengelolaan transaksi penjualan harian. Aplikasi ini menyediakan antarmuka yang intuitif dan responsif, memungkinkan kasir untuk memproses transaksi dengan cepat dan efisien, serta mencetak nota pembayaran dalam format thermal printer 80mm (Not Continued).
 
 ### 🎯 Tujuan Project
 
 -   Mempercepat proses transaksi penjualan
 -   Mengelola stok produk secara real-time
--   Mencetak nota pembayaran otomatis
+-   Mencetak nota pembayaran otomatis (Not Continued)
 -   Menyediakan laporan transaksi yang akurat
 -   Mendukung multiple user dengan role-based access
 
@@ -44,13 +44,13 @@ Aplikasi Point of Sale (POS) modern berbasis web untuk mengelola transaksi penju
 -   **Nomor Meja** - Input nomor meja untuk transaksi dine-in (opsional)
 -   **Catatan Transaksi** - Tambahkan catatan khusus pada transaksi
 
-### 🧾 Nota Pembayaran
+### 🧾 Nota Pembayaran (Not Continued)
 
--   **Nota Digital** - Tampilan nota dalam modal setelah transaksi sukses
--   **Print Nota** - Cetak nota format thermal printer 80mm
--   **Riwayat Transaksi** - List 5 transaksi terakhir dengan tombol cetak ulang
--   **Auto-Open Receipt** - Nota otomatis terbuka setelah pembayaran berhasil
--   **Format Nota Lengkap** - Header toko, detail item, subtotal, pajak, total, kembalian
+-   **Nota Digital (Not Continued)** - Tampilan nota dalam modal setelah transaksi sukses
+-   **Print Nota (Not Continued)** - Cetak nota format thermal printer 80mm
+-   **Riwayat Transaksi** - List 5 transaksi terakhir dengan tombol cetak ulang (Not Continued)
+-   **Auto-Open Receipt (Not Continued)** - Nota otomatis terbuka setelah pembayaran berhasil
+-   **Format Nota Lengkap (Not Continued)** - Header toko, detail item, subtotal, pajak, total, kembalian
 
 ### 📊 Manajemen Transaksi
 
@@ -64,7 +64,7 @@ Aplikasi Point of Sale (POS) modern berbasis web untuk mengelola transaksi penju
 
 -   **Setting Aplikasi** - Nama toko, alamat, telepon, dll
 -   **Kustomisasi** - Setting dapat diubah dari dashboard admin
--   **Logo & Branding** - Upload logo toko untuk nota
+-   **Logo & Branding** - Upload logo toko untuk nota (Not Continued)
 
 ### 📱 Responsive Design
 
@@ -134,19 +134,19 @@ Redirect berdasarkan Role:
     ↓
 13. Redirect ke Halaman Kasir + Flash Message Success
     ↓
-14. Modal Nota otomatis terbuka
+14. Modal Nota otomatis terbuka (Not Continued)
     ↓
-15. Tampil detail transaksi lengkap di modal
+15. Tampil detail transaksi lengkap di modal (Not Continued)
     ↓
 16. Kasir dapat:
-    - Cetak Nota (Print)
+    - Cetak Nota (Print) (Not Continued)
     - Tutup Modal
     ↓
 17. Keranjang ter-reset otomatis
     ↓
-18. List "Transaksi Terakhir" terupdate (5 transaksi terakhir)
+18. List "Transaksi Terakhir" terupdate (5 transaksi terakhir) (Not Continued)
     ↓
-19. Kasir dapat cetak ulang nota dari list transaksi
+19. Kasir dapat cetak ulang nota dari list transaksi (Not Continued)
 ```
 
 ### 3️⃣ **Alur Manajemen Produk (Admin)**
@@ -327,7 +327,7 @@ Setelah seeding, Anda dapat login dengan akun berikut:
 -   Pilihan metode pembayaran
 -   Perhitungan otomatis kembalian
 
-### Nota Pembayaran
+### Nota Pembayaran (Not Continued)
 
 -   Format thermal printer 80mm
 -   Detail transaksi lengkap
