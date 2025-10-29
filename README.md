@@ -341,15 +341,9 @@ Setelah seeding, Anda dapat login dengan akun berikut:
 
 ---
 
-## 🤝 Kontribusi
-
-Kontribusi sangat diterima! Silakan fork repository ini dan submit pull request untuk perbaikan atau fitur baru.
-
----
-
 ## 📄 Lisensi
 
-Project ini bersifat open source untuk keperluan edukasi dan pengembangan.
+Lisensi lengkap untuk proyek ini tersedia di file `LICENSE` pada root repository. Silakan lihat `LICENSE` untuk teks dan ketentuan lisensi (MIT License).
 
 ---
 
@@ -358,8 +352,7 @@ Project ini bersifat open source untuk keperluan edukasi dan pengembangan.
 Untuk pertanyaan atau saran, silakan hubungi:
 
 -   **GitHub**: [JunedSetiawan](https://github.com/JunedSetiawan)
--   **Repository**: [waroenk-kasir](https://github.com/JunedSetiawan/waroenk-kasir)
 
 ---
 
-**Dibuat dengan ❤️ menggunakan Laravel & TailwindCSS**
+**Dibuat dengan ❤️ menggunakan Laravel 12 & TailwindCSS**
