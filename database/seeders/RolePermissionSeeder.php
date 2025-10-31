@@ -30,6 +30,7 @@ class RolePermissionSeeder extends Seeder
             'products' => 'web',
             'transactions' => 'web',
             'users' => 'web',
+            'settings' => 'web',
             'roles' => 'web',
             'permissions' => 'web',
             'reports' => 'web',

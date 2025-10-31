@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Setting;
+use App\Models\SettingItem;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -105,7 +107,9 @@ class TransactionLogController extends Controller
     public function show(Transaction $transaction)
     {
         $transaction->load(['user', 'transactionItems.product']);
-        return view('dashboard.pages.transactions.show', compact('transaction'));
+        $settingItems = SettingItem::pluck('value', 'key')->toArray();
+
+        return view('dashboard.pages.transactions.show', compact('transaction', 'settingItems'));
     }
 
     // Export laporan

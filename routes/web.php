@@ -16,7 +16,9 @@ use App\Http\Controllers\StorageController;
 use App\Http\Controllers\TransactionLogController;
 
 Route::get('/', [CashierController::class, 'index'])->name('home');
-Route::post('/cashier/process', [CashierController::class, 'processTransaction'])->name('cashier.process');
+Route::post('/cashier/process', [CashierController::class, 'processTransaction'])->name('cashier.process')->middleware('auth');
+Route::get('/cashier/receipt/{id}', [CashierController::class, 'getReceipt'])->name('cashier.receipt')->middleware('auth');
+Route::get('/cashier/recent-transactions', [CashierController::class, 'getRecentTransactions'])->name('cashier.recent')->middleware('auth');
 
 Route::middleware(['guest'])->group(function () {
     Route::get('/login', [AuthController::class, 'login'])->name('login');
