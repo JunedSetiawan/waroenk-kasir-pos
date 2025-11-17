@@ -127,11 +127,15 @@
                         </div>
                     </div>
                     <script>
-                        // Reset cart dan form setelah transaksi berhasil
+                        // Reset cart dan reload transactions setelah transaksi berhasil
                         if (typeof cart !== 'undefined') {
                             cart = [];
                             if (typeof updateCart === 'function') updateCart();
                             if (typeof updateProductIndicators === 'function') updateProductIndicators();
+                            if (typeof loadRecentTransactions === 'function') {
+                                // Delay sedikit untuk memastikan transaction sudah tersimpan
+                                setTimeout(() => loadRecentTransactions(), 500);
+                            }
                         }
                     </script>
                 @endif
@@ -251,56 +255,71 @@
 
                     <!-- Cart/Order Panel - Hidden on mobile only, visible on tablet and desktop -->
                     <div class="md:col-span-1 hidden md:block">
-                        <div
-                            class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 md:sticky md:top-20">
-                            <div class="p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700">
-                                <h2 class="text-xl font-bold text-gray-900 dark:text-white">Pesanan</h2>
-                                <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Keranjang belanja</p>
+                        <div class="md:sticky md:top-20 space-y-4">
+                            <!-- Card Pesanan -->
+                            <div
+                                class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+                                <div class="p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700">
+                                    <h2 class="text-xl font-bold text-gray-900 dark:text-white">Pesanan</h2>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Keranjang belanja</p>
+                                </div>
+
+                                <div class="p-4 sm:p-6">
+                                    <!-- Cart Items -->
+                                    <div id="cart-items" class="space-y-3 max-h-96 overflow-y-auto mb-4">
+                                        <!-- Will be populated by JavaScript -->
+                                    </div>
+
+                                    <div id="empty-cart"
+                                        class="text-center py-8 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg">
+                                        <svg class="mx-auto fill-gray-400 dark:fill-gray-600" width="48" height="48"
+                                            viewBox="0 0 24 24">
+                                            <path
+                                                d="M7 18C5.9 18 5.01 18.9 5.01 20C5.01 21.1 5.9 22 7 22C8.1 22 9 21.1 9 20C9 18.9 8.1 18 7 18ZM1 2V4H3L6.6 11.59L5.25 14.04C5.09 14.32 5 14.65 5 15C5 16.1 5.9 17 7 17H19V15H7.42C7.28 15 7.17 14.89 7.17 14.75L7.2 14.63L8.1 13H15.55C16.3 13 16.96 12.59 17.3 11.97L20.88 5.48C20.96 5.34 21 5.17 21 5C21 4.45 20.55 4 20 4H5.21L4.27 2H1ZM17 18C15.9 18 15.01 18.9 15.01 20C15.01 21.1 15.9 22 17 22C18.1 22 19 21.1 19 20C19 18.9 18.1 18 17 18Z" />
+                                        </svg>
+                                        <p class="text-gray-500 dark:text-gray-400 text-sm mt-2">Keranjang masih kosong</p>
+                                    </div>
+
+                                    <!-- Order Summary -->
+                                    <div class="mt-4 space-y-2 border-t border-gray-200 dark:border-gray-700 pt-4">
+                                        <div class="flex justify-between text-sm">
+                                            <span class="text-gray-600 dark:text-gray-400">Subtotal</span>
+                                            <span id="subtotal" class="font-medium text-gray-900 dark:text-white">Rp 0</span>
+                                        </div>
+                                        <div class="flex justify-between text-sm">
+                                            <span class="text-gray-600 dark:text-gray-400">Pajak</span>
+                                            <span id="tax-display" class="font-medium text-gray-900 dark:text-white">Rp
+                                                0</span>
+                                        </div>
+                                        <div
+                                            class="flex justify-between text-base font-bold border-t border-gray-200 dark:border-gray-700 pt-2">
+                                            <span class="text-gray-900 dark:text-white">Total</span>
+                                            <span id="total" class="text-brand-600 dark:text-brand-400">Rp 0</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Proses Order Button -->
+                                    <button id="process-order-btn" onclick="openOrderModal()" disabled
+                                        class="w-full mt-4 px-6 py-3 bg-brand-600 hover:bg-brand-700 disabled:bg-gray-300 dark:disabled:bg-gray-600 disabled:cursor-not-allowed text-white rounded-lg font-semibold transition">
+                                        Proses Pesanan
+                                    </button>
+
+                                    <button onclick="clearCart()"
+                                        class="w-full mt-2 px-6 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg font-medium transition">
+                                        Kosongkan
+                                    </button>
+                                </div>
                             </div>
 
-                            <div class="p-4 sm:p-6">
-                                <!-- Cart Items -->
-                                <div id="cart-items" class="space-y-3 max-h-96 overflow-y-auto mb-4">
-                                    <!-- Will be populated by JavaScript -->
+                            <!-- Recent Transactions List -->
+                            <div
+                                class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
+                                <div class="p-4 border-b border-gray-200 dark:border-gray-700">
+                                    <h3 class="text-sm font-bold text-gray-900 dark:text-white">Transaksi Terakhir</h3>
                                 </div>
-
-                                <div id="empty-cart"
-                                    class="text-center py-8 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg">
-                                    <svg class="mx-auto fill-gray-400 dark:fill-gray-600" width="48" height="48"
-                                        viewBox="0 0 24 24">
-                                        <path
-                                            d="M7 18C5.9 18 5.01 18.9 5.01 20C5.01 21.1 5.9 22 7 22C8.1 22 9 21.1 9 20C9 18.9 8.1 18 7 18ZM1 2V4H3L6.6 11.59L5.25 14.04C5.09 14.32 5 14.65 5 15C5 16.1 5.9 17 7 17H19V15H7.42C7.28 15 7.17 14.89 7.17 14.75L7.2 14.63L8.1 13H15.55C16.3 13 16.96 12.59 17.3 11.97L20.88 5.48C20.96 5.34 21 5.17 21 5C21 4.45 20.55 4 20 4H5.21L4.27 2H1ZM17 18C15.9 18 15.01 18.9 15.01 20C15.01 21.1 15.9 22 17 22C18.1 22 19 21.1 19 20C19 18.9 18.1 18 17 18Z" />
-                                    </svg>
-                                    <p class="text-gray-500 dark:text-gray-400 text-sm mt-2">Keranjang masih kosong</p>
+                                <div id="recent-transactions" class="p-4 space-y-2 max-h-64 overflow-y-auto">
+                                    <p class="text-xs text-gray-500 dark:text-gray-400 text-center py-4">Memuat...</p>
                                 </div>
-
-                                <!-- Order Summary -->
-                                <div class="mt-4 space-y-2 border-t border-gray-200 dark:border-gray-700 pt-4">
-                                    <div class="flex justify-between text-sm">
-                                        <span class="text-gray-600 dark:text-gray-400">Subtotal</span>
-                                        <span id="subtotal" class="font-medium text-gray-900 dark:text-white">Rp 0</span>
-                                    </div>
-                                    <div class="flex justify-between text-sm">
-                                        <span class="text-gray-600 dark:text-gray-400">Pajak</span>
-                                        <span id="tax-display" class="font-medium text-gray-900 dark:text-white">Rp 0</span>
-                                    </div>
-                                    <div
-                                        class="flex justify-between text-base font-bold border-t border-gray-200 dark:border-gray-700 pt-2">
-                                        <span class="text-gray-900 dark:text-white">Total</span>
-                                        <span id="total" class="text-brand-600 dark:text-brand-400">Rp 0</span>
-                                    </div>
-                                </div>
-
-                                <!-- Proses Order Button -->
-                                <button id="process-order-btn" onclick="openOrderModal()" disabled
-                                    class="w-full mt-4 px-6 py-3 bg-brand-600 hover:bg-brand-700 disabled:bg-gray-300 dark:disabled:bg-gray-600 disabled:cursor-not-allowed text-white rounded-lg font-semibold transition">
-                                    Proses Pesanan
-                                </button>
-
-                                <button onclick="clearCart()"
-                                    class="w-full mt-2 px-6 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg font-medium transition">
-                                    Kosongkan
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -575,6 +594,41 @@
                             </button>
                         </div>
                     </form>
+                </div>
+            </div>
+
+            <!-- Receipt Modal (Nota) -->
+            <div id="receipt-modal"
+                class="fixed inset-0 backdrop-blur-sm bg-black/50 z-50 items-center justify-center p-4 hidden">
+                <div class="bg-white dark:bg-gray-800 rounded-xl w-full md:max-w-md max-h-[90vh] overflow-y-auto shadow-2xl">
+                    <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white">Nota Pembayaran</h3>
+                        <button onclick="closeReceiptModal()"
+                            class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M18 6L6 18M6 6L18 18" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div id="receipt-content" class="p-6">
+                        <!-- Receipt content will be loaded here -->
+                    </div>
+
+                    <div class="p-4 border-t border-gray-200 dark:border-gray-700 flex gap-3">
+                        <button onclick="printReceipt()"
+                            class="flex-1 px-6 py-3 bg-green-600 hover:bg-green-700 text-white rounded-lg font-semibold transition flex items-center justify-center gap-2">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                            </svg>
+                            Print Nota
+                        </button>
+                        <button onclick="closeReceiptModal()"
+                            class="flex-1 px-6 py-3 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg font-semibold transition">
+                            Tutup
+                        </button>
+                    </div>
                 </div>
             </div>
         @else
@@ -1014,6 +1068,408 @@
                 return 'Rp ' + new Intl.NumberFormat('id-ID').format(number);
             }
 
+            // Receipt Modal Functions
+            function openReceiptModal(transactionId) {
+                fetch(`/cashier/receipt/${transactionId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        const transaction = data.transaction;
+                        const settings = data.settingItems;
+
+                        let html = `
+                        <div class="receipt-container font-mono text-sm">
+                            <!-- Header -->
+                            <div class="text-center mb-4 pb-4 border-b-2 border-dashed border-gray-300">
+                                <h1 class="text-lg font-bold mb-1">${settings.app_name || 'KASIR WAROENK'}</h1>
+                                ${settings.address ? `<p class="text-xs">${settings.address}</p>` : ''}
+                                ${settings.phone ? `<p class="text-xs">Telp: ${settings.phone}</p>` : ''}
+                            </div>
+
+                            <!-- Info Transaksi -->
+                            <div class="mb-4 pb-4 border-b border-dashed border-gray-300 text-xs space-y-1">
+                                <div class="flex justify-between">
+                                    <span>No. Transaksi</span>
+                                    <span class="font-semibold">${transaction.transaction_code}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Tanggal</span>
+                                    <span>${new Date(transaction.created_at).toLocaleString('id-ID')}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Kasir</span>
+                                    <span>${transaction.user.name}</span>
+                                </div>
+                                ${transaction.table_number ? `
+                                        <div class="flex justify-between">
+                                            <span>No. Meja</span>
+                                            <span>${transaction.table_number}</span>
+                                        </div>
+                                        ` : ''}
+                                <div class="flex justify-between">
+                                    <span>Pembayaran</span>
+                                    <span class="uppercase">${transaction.payment_method}</span>
+                                </div>
+                            </div>
+
+                            <!-- Items -->
+                            <div class="mb-4 pb-4 border-b border-dashed border-gray-300">
+                                <table class="w-full text-xs">
+                                    <thead class="border-b border-gray-300">
+                                        <tr>
+                                            <th class="text-left py-1">Item</th>
+                                            <th class="text-center py-1">Qty</th>
+                                            <th class="text-right py-1">Harga</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                        `;
+
+                        transaction.transaction_items.forEach(item => {
+                            html += `
+                                        <tr>
+                                            <td class="py-1">${item.product_name}</td>
+                                            <td class="text-center">${item.quantity}</td>
+                                            <td class="text-right">${formatRupiah(item.subtotal)}</td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="3" class="text-xs text-gray-500 pb-2 pl-2">
+                                                ${formatRupiah(item.product_price)} x ${item.quantity}
+                                            </td>
+                                        </tr>
+                            `;
+                        });
+
+                        html += `
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Summary -->
+                            <div class="mb-4 text-xs space-y-1">
+                                <div class="flex justify-between">
+                                    <span>Subtotal</span>
+                                    <span class="font-semibold">${formatRupiah(transaction.subtotal)}</span>
+                                </div>
+                                ${transaction.tax > 0 ? `
+                                        <div class="flex justify-between">
+                                            <span>Pajak</span>
+                                            <span class="font-semibold">${formatRupiah(transaction.tax)}</span>
+                                        </div>
+                                        ` : ''}
+                                <div class="flex justify-between text-base font-bold border-t border-gray-300 pt-2 mt-2">
+                                    <span>TOTAL</span>
+                                    <span>${formatRupiah(transaction.total)}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Bayar</span>
+                                    <span class="font-semibold">${formatRupiah(transaction.payment_amount)}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Kembalian</span>
+                                    <span class="font-semibold">${formatRupiah(transaction.change_amount)}</span>
+                                </div>
+                            </div>
+
+                            ${transaction.notes ? `
+                                    <div class="mb-4 pb-4 border-b border-dashed border-gray-300 text-xs">
+                                        <p class="font-bold">Catatan:</p>
+                                        <p class="text-gray-600">${transaction.notes}</p>
+                                    </div>
+                                    ` : ''}
+
+                            <!-- Footer -->
+                            <div class="text-center text-xs border-t-2 border-dashed border-gray-300 pt-4">
+                                <p class="font-bold">*** TERIMA KASIH ***</p>
+                                <p class="text-gray-500 mt-1">Barang yang sudah dibeli</p>
+                                <p class="text-gray-500">tidak dapat dikembalikan</p>
+                            </div>
+                        </div>
+                        `;
+
+                        document.getElementById('receipt-content').innerHTML = html;
+
+                        const modal = document.getElementById('receipt-modal');
+                        modal.classList.remove('hidden');
+                        modal.classList.add('flex');
+                        document.body.style.overflow = 'hidden';
+                    })
+                    .catch(error => {
+                        console.error('Error loading receipt:', error);
+                        alert('Gagal memuat nota');
+                    });
+            }
+
+            function closeReceiptModal() {
+                const modal = document.getElementById('receipt-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                document.body.style.overflow = 'auto';
+            }
+
+            function printReceipt() {
+                const receiptContent = document.getElementById('receipt-content').innerHTML;
+                const printWindow = window.open('', '', 'width=800,height=600');
+
+                printWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="id">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Nota Pembayaran</title>
+            <style>
+                * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }
+
+                body {
+                    font-family: 'Courier New', monospace;
+                    background-color: #f5f5f5;
+                    padding: 20px;
+                }
+
+                .receipt-container {
+                    width: 100%;
+                    max-width: 80mm;
+                    margin: 0 auto;
+                    background: white;
+                    padding: 10px;
+                }
+
+                .text-center {
+                    text-align: center;
+                    margin-bottom: 10px;
+                    padding-bottom: 10px;
+                }
+
+                .text-lg {
+                    font-size: 18px;
+                    font-weight: bold;
+                    margin-bottom: 5px;
+                }
+
+                .text-xs {
+                    font-size: 11px;
+                    line-height: 1.3;
+                }
+
+                .font-bold {
+                    font-weight: bold;
+                }
+
+                .mb-4 {
+                    margin-bottom: 10px;
+                }
+
+                .pb-4 {
+                    padding-bottom: 10px;
+                }
+
+                .pt-4 {
+                    padding-top: 10px;
+                }
+
+                .border-b-2 {
+                    border-bottom: 1px dashed #333;
+                }
+
+                .border-b {
+                    border-bottom: 1px dashed #333;
+                }
+
+                .border-t-2 {
+                    border-top: 1px dashed #333;
+                }
+
+                .border-t {
+                    border-top: 1px solid #333;
+                    margin-top: 5px;
+                    padding-top: 5px;
+                }
+
+                .space-y-1 > * + * {
+                    margin-top: 3px;
+                }
+
+                .flex {
+                    display: flex;
+                }
+
+                .justify-between {
+                    justify-content: space-between;
+                }
+
+                table {
+                    width: 100%;
+                    font-size: 11px;
+                    border-collapse: collapse;
+                }
+
+                thead tr {
+                    border-bottom: 1px solid #333;
+                }
+
+                th {
+                    padding: 5px 0;
+                    font-weight: bold;
+                }
+
+                th.text-left {
+                    text-align: left;
+                }
+
+                th.text-center {
+                    text-align: center;
+                }
+
+                th.text-right {
+                    text-align: right;
+                }
+
+                tbody tr td {
+                    padding: 3px 0;
+                }
+
+                tbody tr td:nth-child(1) {
+                    text-align: left;
+                }
+
+                tbody tr td:nth-child(2) {
+                    text-align: center;
+                }
+
+                tbody tr td:nth-child(3) {
+                    text-align: right;
+                }
+
+                .text-gray-500 {
+                    color: #666;
+                }
+
+                .text-gray-600 {
+                    color: #555;
+                }
+
+                .uppercase {
+                    text-transform: uppercase;
+                }
+
+                .text-base {
+                    font-size: 13px;
+                }
+
+                .font-semibold {
+                    font-weight: 600;
+                }
+
+                .mt-1 {
+                    margin-top: 5px;
+                }
+
+                .mt-2 {
+                    margin-top: 8px;
+                }
+
+                .pl-2 {
+                    padding-left: 10px;
+                }
+
+                .py-1 {
+                    padding-top: 3px;
+                    padding-bottom: 3px;
+                }
+
+                .py-2 {
+                    padding-top: 5px;
+                    padding-bottom: 5px;
+                }
+
+                .pt-2 {
+                    padding-top: 5px;
+                }
+
+                @media print {
+                    body {
+                        background: white;
+                        padding: 0;
+                    }
+
+                    .receipt-container {
+                        max-width: 80mm;
+                        padding: 5px;
+                    }
+
+                    @page {
+                        size: 80mm auto;
+                        margin: 0;
+                    }
+                }
+            </style>
+        </head>
+        <body>
+            ${receiptContent}
+        </body>
+        </html>
+    `);
+
+                printWindow.document.close();
+                setTimeout(() => {
+                    printWindow.print();
+                    printWindow.close();
+                }, 250);
+            }
+
+            // Load Recent Transactions
+            function loadRecentTransactions() {
+                fetch('/cashier/recent-transactions')
+                    .then(response => response.json())
+                    .then(transactions => {
+                        const container = document.getElementById('recent-transactions');
+
+                        if (transactions.length === 0) {
+                            container.innerHTML =
+                                '<p class="text-xs text-gray-500 dark:text-gray-400 text-center py-4">Belum ada transaksi</p>';
+                            return;
+                        }
+
+                        let html = '';
+                        transactions.forEach(transaction => {
+                            const date = new Date(transaction.created_at);
+                            const timeStr = date.toLocaleTimeString('id-ID', {
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            });
+                            const itemCount = transaction.transaction_items.reduce((sum, item) => sum + item
+                                .quantity, 0);
+
+                            html += `
+                                <div class="flex items-center justify-between p-2 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+                                    <div class="flex-1 min-w-0">
+                                        <p class="text-xs font-semibold text-gray-900 dark:text-white truncate">${transaction.transaction_code}</p>
+                                        <p class="text-xs text-gray-500 dark:text-gray-400">${timeStr} • ${itemCount} item • ${formatRupiah(transaction.total)}</p>
+                                    </div>
+                                    <button onclick="openReceiptModal(${transaction.id})" 
+                                        class="ml-2 p-1.5 text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300 hover:bg-brand-50 dark:hover:bg-brand-900/20 rounded transition"
+                                        title="Cetak Nota">
+                                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            `;
+                        });
+
+                        container.innerHTML = html;
+                    })
+                    .catch(error => {
+                        console.error('Error loading transactions:', error);
+                        document.getElementById('recent-transactions').innerHTML =
+                            '<p class="text-xs text-red-500 text-center py-4">Gagal memuat transaksi</p>';
+                    });
+            }
+
             // Close modal on outside click
             document.getElementById('order-modal')?.addEventListener('click', function(e) {
                 if (e.target === this) {
@@ -1023,6 +1479,14 @@
 
             // Initialize
             document.addEventListener('DOMContentLoaded', function() {
+                // Load recent transactions
+                loadRecentTransactions();
+
+                // Show receipt modal if transaction just completed
+                @if (session('transaction_id'))
+                    openReceiptModal({{ session('transaction_id') }});
+                @endif
+
                 // Mobile menu toggle
                 const mobileMenuBtn = document.getElementById('mobile-menu-btn');
                 if (mobileMenuBtn) {
@@ -1035,6 +1499,16 @@
                     mobileCartPanel.addEventListener('click', function(e) {
                         if (e.target === this) {
                             toggleMobileCart();
+                        }
+                    });
+                }
+
+                // Close receipt modal when clicking outside
+                const receiptModal = document.getElementById('receipt-modal');
+                if (receiptModal) {
+                    receiptModal.addEventListener('click', function(e) {
+                        if (e.target === this) {
+                            closeReceiptModal();
                         }
                     });
                 }
