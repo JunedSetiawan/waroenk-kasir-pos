@@ -115,10 +115,39 @@ class CashierController extends Controller
 
             DB::commit();
 
-            return redirect()->route('home')->with('success', 'Transaksi berhasil! Total: ' . formatRupiah($total) . ', Kembalian: ' . formatRupiah($change));
+            // Redirect kembali ke halaman kasir dengan success dan transaction id
+            return redirect()->route('home')->with([
+                'success' => 'Transaksi berhasil! Total: ' . formatRupiah($total) . ', Kembalian: ' . formatRupiah($change),
+                'transaction_id' => $transaction->id
+            ]);
         } catch (\Exception $e) {
             DB::rollBack();
             return redirect()->back()->with('error', 'Terjadi kesalahan saat memproses transaksi: ' . $e->getMessage())->withInput();
         }
+    }
+
+    public function getReceipt($id)
+    {
+        $transaction = Transaction::with(['transactionItems', 'user'])->findOrFail($id);
+
+        // Ambil setting items untuk header nota
+        $settingItems = \App\Models\SettingItem::pluck('value', 'key')->toArray();
+
+        return response()->json([
+            'transaction' => $transaction,
+            'settingItems' => $settingItems
+        ]);
+    }
+
+    public function getRecentTransactions()
+    {
+        // Ambil 5 transaksi terakhir untuk user yang sedang login
+        $transactions = Transaction::with(['transactionItems'])
+            ->where('user_id', Auth::id())
+            ->orderBy('created_at', 'desc')
+            ->take(5)
+            ->get();
+
+        return response()->json($transactions);
     }
 }
