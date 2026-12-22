@@ -260,6 +260,21 @@
                 display: block !important;
             }
 
+            /* Hide the dashboard chrome and let the page grow past one screen */
+            aside,
+            header {
+                display: none !important;
+            }
+
+            .h-screen {
+                height: auto !important;
+            }
+
+            .overflow-hidden,
+            .overflow-y-auto {
+                overflow: visible !important;
+            }
+
             .no-print,
             .p-4,
             .p-6,
