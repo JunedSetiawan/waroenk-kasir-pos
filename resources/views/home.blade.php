@@ -1423,8 +1423,15 @@
 
             // Load Recent Transactions
             function loadRecentTransactions() {
-                fetch('/cashier/recent-transactions')
-                    .then(response => response.json())
+                fetch('/cashier/recent-transactions', {
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    })
+                    .then(response => {
+                        if (!response.ok) throw new Error('HTTP ' + response.status);
+                        return response.json();
+                    })
                     .then(transactions => {
                         const container = document.getElementById('recent-transactions');
 
@@ -1479,8 +1486,10 @@
 
             // Initialize
             document.addEventListener('DOMContentLoaded', function() {
-                // Load recent transactions
-                loadRecentTransactions();
+                // Load recent transactions (only when logged in)
+                @auth
+                    loadRecentTransactions();
+                @endauth
 
                 // Show receipt modal if transaction just completed
                 @if (session('transaction_id'))
